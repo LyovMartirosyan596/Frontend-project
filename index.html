@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexus Gaming — gaming համակարգիչներ և բարձրակարգ սարքավորումներ Հայաստանում։">
+  <title>Nexus Gaming | Gaming Hardware Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css?navfix=20261216b">
+</head>
+<body>
+  <header class="mt-header">
+  <div class="mt-top">
+    <div class="mt-wrap mt-top-inner">
+      <div class="mt-contact">
+        <div class="mt-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <a class="mt-phone" href="tel:+37400000000"><span>Զանգահարեք՝</span> +374 00 000000</a>
+      </div>
+
+      <label class="mt-search">
+        <input id="top-search" type="search" placeholder="Փնտրել ապրանք..." aria-label="Փնտրել ապրանք">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </label>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cart-open"><i class="fa-solid fa-bag-shopping"></i><span>Զամբյուղ</span><b id="cart-count">0</b></button>
+        <label class="language-switcher" for="language-select"><span class="sr-only" id="language-label">Language</span><i class="fa-solid fa-globe"></i><select id="language-select" aria-labelledby="language-label"><option value="hy">HY</option><option value="en">EN</option><option value="ru">RU</option></select></label>
+        <button class="mobile-menu" id="mobile-menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-main">
+    <div class="mt-wrap mt-main-inner">
+      <a class="brand" href="#" aria-label="Nexus Gaming"><span class="brand-mark"><i class="fa-solid fa-microchip"></i></span><span>NEXUS<span class="accent">GAMING</span></span></a>
+
+      <nav class="main-nav" aria-label="Main menu">
+        <button class="nav-btn active" data-view="shop"><i class="fa-solid fa-store"></i><span>Խանութ</span></button>
+        <button class="nav-btn" data-view="shop" data-group="PC"><i class="fa-solid fa-computer"></i><span>Համակարգիչներ</span></button>
+        <button class="nav-btn" data-view="shop" data-group="CPU,GPU,RAM,SSD,MB,PSU,CASE,COOLER"><i class="fa-solid fa-microchip"></i><span>Բաղադրիչներ</span></button>
+        <button class="nav-btn" data-view="shop" data-group="MONITOR,KEYBOARD,MOUSE,HEADSET,MIC"><i class="fa-solid fa-keyboard"></i><span>Պերիֆերիա</span></button>
+        <button class="nav-btn" data-view="shop" data-group="CHAIR,STREAMING"><i class="fa-solid fa-chair"></i><span>Աքսեսուարներ</span></button>
+        <button class="nav-btn" data-view="builder"><i class="fa-solid fa-screwdriver-wrench"></i><span>PC Builder</span></button>
+        <button class="nav-btn" data-view="contact"><i class="fa-solid fa-circle-info"></i><span>Կապ</span></button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+  <main>
+    <section id="shop-view" class="view active">
+      <section class="hero hero-cinematic">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT LEVEL STARTS HERE</div>
+          <h1>Խաղա՛ <span>առանց</span><br>սահմանների։</h1>
+          <p>Հզոր համակարգիչներ և gaming սարքավորումներ՝ քո խաղային փորձը նոր մակարդակի հասցնելու համար։</p>
+          <button class="primary-btn" id="shop-now">Դիտել կատալոգը <i class="fa-solid fa-arrow-right"></i></button>
+          <div class="hero-stats"><div><b>40+</b><small>Ապրանք</small></div><div><b>100%</b><small>Gaming ոճ</small></div><div><b>24/7</b><small>Օնլայն կատալոգ</small></div></div>
+        </div>
+        <div class="hero-visual">
+          <div class="glow"></div>
+          <img id="hero-img" src="" alt="Gaming PC">
+          <button class="hero-arrow prev" id="hero-prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="hero-arrow next" id="hero-next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="floating-chip" id="power-up" type="button"><i class="fa-solid fa-bolt"></i><span><b>POWER UP</b><small>Build your setup</small></span></button>
+          <div class="hero-info" id="hero-info">
+            <button class="hero-info-close" id="hero-info-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="eyebrow">FEATURED PC</div>
+            <h3 id="hero-info-name"></h3>
+            <p id="hero-info-desc"></p>
+            <ul class="hero-specs" id="hero-specs"></ul>
+            <div class="hero-info-bottom"><b id="hero-info-price"></b><button class="primary-btn" id="hero-add" type="button">Ավելացնել զամբյուղ</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-discover" aria-label="Homepage highlights">
+        <div class="home-section-head"><div><div class="eyebrow" id="home-categories-eyebrow">NEXUS GAMING</div><h2 id="home-categories-title">Popular Categories</h2></div></div>
+        <div class="home-category-grid" id="home-category-grid"></div>
+        <div class="home-section-head"><div><div class="eyebrow" id="home-pcs-eyebrow">FEATURED</div><h2 id="home-pcs-title">Featured Gaming PCs</h2></div><a class="text-link" href="#computers">View all <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="product-grid home-highlight-grid" id="home-pc-grid"></div>
+        <div class="home-section-head"><div><div class="eyebrow" id="home-components-eyebrow">UPGRADE</div><h2 id="home-components-title">Popular Components</h2></div><a class="text-link" href="#components">View all <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="product-grid home-highlight-grid" id="home-component-grid"></div>
+        <section class="smart-promo"><div><div class="eyebrow">SMART ADVISOR</div><h2 id="home-smart-title">Smart Advisor for your next build</h2><p id="home-smart-text">Choose your game, resolution and budget to find compatible options.</p><a class="primary-btn" href="#builder" id="home-smart-link">Open Smart Advisor <i class="fa-solid fa-arrow-right"></i></a></div><i class="fa-solid fa-wand-magic-sparkles smart-promo-icon" aria-hidden="true"></i></section>
+      </section>
+
+      <section class="benefits">
+        <div><i class="fa-solid fa-truck-fast"></i><span><b>Արագ առաքում</b><small>Հայաստանի ամբողջ տարածքում</small></span></div>
+        <div><i class="fa-solid fa-shield-halved"></i><span><b>Որակ և վստահություն</b><small>Ընտրված սարքավորումներ</small></span></div>
+        <div><i class="fa-solid fa-headset"></i><span><b>Խորհրդատվություն</b><small>Օգնություն ճիշտ ընտրության հարցում</small></span></div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-heading"><div><div class="eyebrow">FIND YOUR GEAR</div><h2>Մեր <span class="accent">կատալոգը</span></h2><p>Ընտրիր քո հաջորդ upgrade-ը։</p></div><div class="catalog-count"><b id="result-count">40</b> ապրանք</div></div>
+        <div class="catalog-tools">
+          <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="search-input" type="search" placeholder="Փնտրել ապրանք..." aria-label="Փնտրել ապրանք"></label>
+          <select id="category-filter" aria-label="Կատեգորիա"><option value="all">Բոլոր կատեգորիաները</option></select>
+          <select id="sort-filter" aria-label="Դասավորել"><option value="featured">Առաջարկվող</option><option value="low">Գին՝ ցածրից բարձր</option><option value="high">Գին՝ բարձրից ցածր</option><option value="name">Անուն՝ Ա-Ֆ</option></select>
+        </div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state hidden"><i class="fa-solid fa-box-open"></i><h3>Ապրանք չի գտնվել</h3><p>Փորձիր փոխել որոնման բառը կամ կատեգորիան։</p></div>
+      </section>
+    </section>
+
+    <section id="category-view" class="view" aria-live="polite"></section>
+
+    <section id="builder-view" class="view">
+      <div class="page-heading"><div class="eyebrow">CUSTOM CONFIGURATION</div>
+      <div id="builder-root"></div>
+    </section>
+
+    <section id="contact-view" class="view">
+      <div class="page-heading"><div class="eyebrow">WE'RE HERE TO HELP</div><h1>Կապ <span class="accent">մեզ հետ</span></h1><p>Հարցե՞ր ունես ապրանքի կամ պատվերի վերաբերյալ։</p></div>
+      <div class="contact-grid"><div class="contact-card"><i class="fa-solid fa-location-dot"></i><h3>Առաքում</h3><p>Երևան և Հայաստանի մարզեր</p></div><div class="contact-card"><i class="fa-solid fa-envelope"></i><h3>Էլ․ փոստ</h3><p>Ավելացրու քո խանութի էլ․ փոստը այստեղ</p></div><div class="contact-card"><i class="fa-solid fa-phone"></i><h3>Հեռախոս</h3><p>Ավելացրու քո խանութի հեռախոսահամարը այստեղ</p></div></div>
+      <p class="notice">Կոնտակտային տվյալները դեռ ցուցադրական են․ հրապարակելուց առաջ փոխարինիր դրանք քո իրական տվյալներով։</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-microchip"></i></span><span>NEXUS<span class="accent">GAMING</span></span></a><p>© <span id="year"></span> Nexus Gaming. Բոլոր իրավունքները պաշտպանված են։</p><span class="footer-tag">BUILT FOR GAMERS <i class="fa-solid fa-gamepad"></i></span></footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Զամբյուղ">
+    <div class="drawer-head"><div><div class="eyebrow">YOUR SELECTION</div><h2>Զամբյուղ <span id="drawer-count">(0)</span></h2></div><button class="icon-btn" id="cart-close" aria-label="Փակել"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="cart-items" id="cart-items"><div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>Զամբյուղը դեռ դատարկ է։</p></div></div>
+    <div class="drawer-foot"><div class="total-line"><span>Ընդհանուր</span><b id="cart-total">0 AMD</b></div><button class="primary-btn full" id="checkout-open">Ձևակերպել պատվերը <i class="fa-solid fa-arrow-right"></i></button><small>Պատվերը ցուցադրական է․ իրական վճարում չի կատարվում։</small></div>
+  </aside>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <section class="modal" id="admin-modal" aria-labelledby="admin-title">
+      <button class="modal-close" data-close-modal aria-label="Փակել"><i class="fa-solid fa-xmark"></i></button>
+      <div class="eyebrow">STORE MANAGEMENT</div><h2 id="admin-title">Admin <span class="accent">Panel</span></h2>
+      
+      <div id="admin-editor">
+        <div class="admin-toolbar"><p>Ապրանքների կառավարում</p><button class="secondary-btn" id="admin-logout">Ելք</button></div>
+        <div class="admin-tools"><button class="secondary-btn" id="export-products" type="button"><i class="fa-solid fa-download"></i> Ներբեռնել products.js</button><button class="secondary-btn" id="reset-products" type="button"><i class="fa-solid fa-rotate-left"></i> Վերականգնել ֆայլից</button></div>
+        <p class="admin-hint">Ավելացրած ապրանքները պահվում են միայն այս դիտարկչում։ Բոլոր այցելուներին ցույց տալու համար սեղմիր «Ներբեռնել products.js» և փոխարինիր կայքի products.js ֆայլը։</p>
+        <form id="product-form">
+          <input type="hidden" id="edit-id">
+          <label class="field-label" for="product-name">Անվանում</label><input class="field" id="product-name" required maxlength="90">
+          <label class="field-label" for="product-category">Կատեգորիա</label><select class="field" id="product-category"><option value="PC">Gaming PC</option><option value="CPU">CPU</option><option value="GPU">GPU</option><option value="RAM">RAM</option><option value="SSD">SSD</option><option value="MB">Motherboard</option><option value="MONITOR">Monitor</option><option value="KEYBOARD">Keyboard</option><option value="MOUSE">Mouse</option><option value="HEADSET">Headset</option><option value="MIC">Microphone</option><option value="COOLER">Cooling</option><option value="PSU">Power Supply</option><option value="CASE">Case</option><option value="CHAIR">Gaming Chair</option><option value="STREAMING">Streaming</option><option value="OTHER">Այլ</option></select>
+          <label class="field-label" for="product-price">Գին (AMD)</label><input class="field" id="product-price" type="number" min="1" step="1" required>
+          <label class="field-label" for="product-image">Նկար (images/անուն.jpg կամ https://...)</label><input class="field" id="product-image" type="text" placeholder="images/my-product.jpg">
+          <label class="field-label" for="product-description">Նկարագրություն</label><textarea class="field" id="product-description" rows="2" maxlength="240"></textarea>
+          <label class="field-label" for="product-specs">Տեխնիկական տվյալներ (JSON)</label><textarea class="field" id="product-specs" rows="4" placeholder=' {"socket":"AM5","perf":74,"cooler":"included"}'></textarea><div class="form-actions"><button class="primary-btn" type="submit" id="save-product">Պահպանել ապրանքը</button><button class="secondary-btn hidden" type="button" id="cancel-edit">Չեղարկել</button></div>
+        </form>
+        <div class="admin-products"><h3>Ապրանքներ <span id="admin-product-count"></span></h3><div id="admin-product-list"></div></div>
+      </div>
+      <p class="security-note"><i class="fa-solid fa-triangle-exclamation"></i> Ցուցադրական տեղային խմբագրիչ․ մուտքի իրական պաշտպանություն չկա։</p>
+    </section>
+    <section class="modal hidden" id="checkout-modal" aria-labelledby="checkout-title">
+      <button class="modal-close" data-close-modal aria-label="Փակել"><i class="fa-solid fa-xmark"></i></button>
+      <div class="eyebrow">ALMOST THERE</div><h2 id="checkout-title">Պատվերի <span class="accent">ձևակերպում</span></h2>
+      <form id="checkout-form">
+        <label class="field-label" for="customer-name">Փորձնական անուն</label><input class="field" id="customer-name" required>
+        <label class="field-label" for="customer-phone">Փորձնական հեռախոսահամար</label><input class="field" id="customer-phone" type="tel" required placeholder="+374...">
+        <label class="field-label" for="customer-address">Փորձնական հասցե</label><input class="field" id="customer-address" required>
+        <label class="field-label" for="payment-select">Վճարման եղանակ</label><select class="field" id="payment-select"><option value="cash">Կանխիկ՝ ստանալիս</option><option value="bank">Բանկային փոխանցում՝ հաստատումից հետո</option></select>
+        <div class="checkout-summary" id="checkout-summary"></div>
+        <button class="primary-btn full" type="submit">Հաստատել ցուցադրական պատվերը</button>
+      </form>
+      <p class="security-note">Սա միայն front-end ցուցադրություն է․ մի մուտքագրիր իրական անձնական տվյալներ։ Պատվերը չի ուղարկվում սերվեր և վճարում չի կատարվում։</p>
+    </section>
+    <section class="modal hidden" id="success-modal"><button class="modal-close" data-close-modal aria-label="Փակել"><i class="fa-solid fa-xmark"></i></button><div class="success-icon"><i class="fa-solid fa-check"></i></div><h2>Պատվերը <span class="accent">ստեղծվեց</span></h2><p id="success-message">Ցուցադրական պատվերը պահպանվեց այս սարքում։</p><button class="primary-btn full" data-close-modal>Շարունակել գնումները</button></section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="product.js?images=20261216"></script><script src="specs.js"></script><script src="compability.js"></script><script src="lang.js"></script><script src="app.js?images=20261216"></script><script src="builder.js"></script>
+</body>
+</html>
