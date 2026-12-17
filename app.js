@@ -97,7 +97,7 @@
     const select=$("#category-filter"), current=select.value;
     const categories=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();
     const languageOption=tr("all_categories");
-    select.innerHTML='<option value="all">Բոլոր կատեգորիաները</option>'+categories.map(c=>`<option value="${safe(c)}">${safe(categoryNames[c]||c)}</option>`).join("");
+    select.innerHTML=`<option value="all">${safe(languageOption)}</option>`+categories.map(c=>`<option value="${safe(c)}">${safe(categoryNames[c]||c)}</option>`).join("");
     if(categories.includes(current)) select.value=current;
   }
   function renderCatalog() {
@@ -112,7 +112,7 @@
       <article class="product-card">
         <div class="product-image"><img src="${safe(imageFor(p))}" alt="${safe(p.name)}" loading="lazy" onerror="imgFail(this)">${imageList(p).length > 1 ? `<div class="image-gallery" role="list">${imageList(p).map((src, index) => `<button type="button" data-gallery-image="${safe(src)}" aria-label="Image ${index + 1}"><img src="${safe(src)}" alt="" loading="lazy" onerror="imgFail(this)"></button>`).join("")}</div>` : ""}<span class="category-pill">${safe(categoryNames[p.category]||p.category||"OTHER")}</span></div>
         <div class="product-info"><h3>${safe(p.name)}</h3><p>${safe(p.description||"Gaming սարքավորում՝ Nexus Gaming կատալոգից։")}</p><div class="product-specs">${specText(p)}</div>
-          <div class="product-bottom"><div class="price">${money(p.price)}</div><button class="add-btn" data-add="${Number(p.id)}"><i class="fa-solid fa-plus"></i> Ավելացնել</button></div>
+          <div class="product-bottom"><div class="price">${money(p.price)}</div><button class="add-btn" data-add="${Number(p.id)}"><i class="fa-solid fa-plus"></i> ${safe(tr("add"))}</button></div>
         </div>
       </article>`).join("");
     $("#empty-state").classList.toggle("hidden",list.length!==0);
@@ -122,7 +122,7 @@
     const product=products.find(p=>Number(p.id)===Number(id)); if(!product)return;
     const existing=cart.find(item=>Number(item.id)===Number(id));
     if(existing) existing.quantity=(existing.quantity||1)+1; else cart.push({...product,quantity:1});
-    saveCart(); renderCart(); showToast("Ապրանքը ավելացվեց զամբյուղում։");
+    saveCart(); renderCart(); showToast(tr("add_success"));
   }
   function updateQuantity(id, delta) {
     const item = cart.find(entry => Number(entry.id) === Number(id));
@@ -135,7 +135,7 @@
   function renderCart() {
     const count=cart.reduce((sum,item)=>sum+(item.quantity||1),0), total=cart.reduce((sum,item)=>sum+Number(item.price)*(item.quantity||1),0);
     $("#cart-count").textContent=count; $("#drawer-count").textContent=`(${count})`; $("#cart-total").textContent=money(total);
-    $("#cart-items").innerHTML=cart.length?cart.map(item=>`<div class="cart-item"><img src="${safe(item.image||FALLBACK_IMAGE)}" alt="" onerror="imgFail(this)"><div><h4>${safe(item.name)}</h4><small>${item.quantity||1} × ${money(item.price)}</small><div class="cart-qty"><button type="button" data-quantity="${Number(item.id)}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${item.quantity||1}</span><button type="button" data-quantity="${Number(item.id)}" data-delta="1" aria-label="Increase quantity">+</button></div></div><button class="remove-item" data-remove="${Number(item.id)}" aria-label="Հեռացնել"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>Զամբյուղը դեռ դատարկ է։</p></div>';
+    $("#cart-items").innerHTML=cart.length?cart.map(item=>`<div class="cart-item"><img src="${safe(item.image||FALLBACK_IMAGE)}" alt="" onerror="imgFail(this)"><div><h4>${safe(item.name)}</h4><small>${item.quantity||1} × ${money(item.price)}</small><div class="cart-qty"><button type="button" data-quantity="${Number(item.id)}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${item.quantity||1}</span><button type="button" data-quantity="${Number(item.id)}" data-delta="1" aria-label="Increase quantity">+</button></div></div><button class="remove-item" data-remove="${Number(item.id)}" aria-label="${safe(tr("remove"))}"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>${safe(tr("empty_cart"))}</p></div>';
   }
   function openCart(open=true){$("#cart-drawer").classList.toggle("open",open);$("#scrim").classList.toggle("show",open);}
   function showModal(which){$("#modal-backdrop").classList.add("show");["admin-modal","checkout-modal","success-modal"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==which));}
@@ -171,6 +171,7 @@
   }
   function applyTranslations(){
     if(!Lang)return;
+    document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=tr(e.dataset.i18n,e.textContent);});
     document.documentElement.lang=Lang.getLanguage();
     const selector=$("#language-select");if(selector)selector.value=Lang.getLanguage();
     const set=(s,k)=>{const e=$(s);if(e)e.textContent=tr(k);};
@@ -185,7 +186,6 @@
     if(cv&&cv.classList.contains("active")){const labelText=(e,v)=>{const n=[...e.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent=v;};const labels=cv.querySelectorAll(".category-sidebar label");if(labels[0])labelText(labels[0],tr("price_min"));if(labels[1])labelText(labels[1],tr("price_max"));if(labels[2])labelText(labels[2],tr("brand"));}
     const empty=$("#cart-items .cart-empty p");if(empty)empty.textContent=tr("empty_cart");set("#contact-view .page-heading .eyebrow","contact_eyebrow");set("#contact-view .page-heading h1","contact_title");set("#contact-view .page-heading p","contact_text");set("#admin-title","admin_panel");
     const adminFields=["field_name","field_category","field_price","field_image","field_description","field_specs"];document.querySelectorAll("#admin-modal .field-label").forEach((e,i)=>{if(adminFields[i])e.textContent=tr(adminFields[i]);});const checkoutFields=["customer_name","customer_phone","customer_address","payment"];document.querySelectorAll("#checkout-modal .field-label").forEach((e,i)=>{if(checkoutFields[i])e.textContent=tr(checkoutFields[i]);});
-    set("footer p","footer");
   }
   document.addEventListener("nexus:lang",()=>{renderCategories();renderHomeHighlights();if($("#category-view").classList.contains("active"))renderCategoryPage();else renderCatalog();applyTranslations();if(window.NexusBuilder)window.NexusBuilder.refresh();});
   function routeToHash(){document.querySelector("[data-components-menu]")?.classList.remove("is-open");const route=getRoute();const isCategory=routeGroups[route.name]||componentRoutes[route.sub];if(isCategory){switchView("category");renderCategoryPage();}else{switchView(route.name==="builder"?"builder":route.name==="contact"?"contact":"shop");window.navGroup=null;renderCatalog();}document.querySelectorAll(".nav-btn").forEach(b=>{const g=b.dataset.group?.split(",")||[];b.classList.toggle("active",route.name==="home"?b===document.querySelector(".nav-btn"):route.name==="computers"&&g.includes("PC")||route.name==="components"&&g.includes("CPU")||route.name==="peripherals"&&g.includes("MONITOR")||route.name==="builder"&&b.dataset.view==="builder"||route.name==="contact"&&b.dataset.view==="contact")});}
@@ -249,10 +249,10 @@
   }
   function refreshAll(){renderCategories();renderCatalog();renderHomeHighlights();renderCart();renderAdminProducts();const count=$("#hero-product-count");if(count)count.textContent=products.length;if(window.NexusBuilder)window.NexusBuilder.refresh();showHero(heroIndex);}
   function checkoutSubmit(e){
-    e.preventDefault();if(!cart.length){showToast("Զամբյուղը դատարկ է։");return;}
+    e.preventDefault();if(!cart.length){showToast(tr("empty_cart"));return;}
     const order={orderNumber:"NX-"+Date.now().toString().slice(-7),date:new Date().toISOString(),payment:$("#payment-select").value,items:cart,total:cart.reduce((s,p)=>s+Number(p.price)*(p.quantity||1),0)};
     const orders=readJSON("nexus_demo_orders",[]);const safeOrders=Array.isArray(orders)?orders:[];safeOrders.push(order);localStorage.setItem("nexus_demo_orders",JSON.stringify(safeOrders));
-    cart=[];saveCart();renderCart();closeModal();$("#success-message").textContent=`Պատվերի համարը՝ ${order.orderNumber}։ Այն պահպանվեց միայն այս սարքի localStorage-ում։`;showModal("success-modal");$("#checkout-form").reset();
+    cart=[];saveCart();renderCart();closeModal();$("#success-message").textContent=tr("order_success").replace("{n}",order.orderNumber);showModal("success-modal");$("#checkout-form").reset();
   }
 
   document.addEventListener("click",e=>{
@@ -277,7 +277,7 @@
   $("#admin-open")?.addEventListener("click",()=>{renderAdminProducts();showModal("admin-modal");});
   $("#admin-logout")?.addEventListener("click",closeModal);
   $("#product-form")?.addEventListener("submit",submitProduct);$("#cancel-edit")?.addEventListener("click",resetProductForm);
-  $("#checkout-open").addEventListener("click",()=>{if(!cart.length){showToast("Զամբյուղը դատարկ է։");return;}const total=cart.reduce((s,p)=>s+Number(p.price)*(p.quantity||1),0);$("#checkout-summary").innerHTML=`<span>${cart.reduce((s,p)=>s+(p.quantity||1),0)} ապրանք</span><b>${money(total)}</b>`;openCart(false);showModal("checkout-modal");});
+  $("#checkout-open").addEventListener("click",()=>{if(!cart.length){showToast(tr("empty_cart"));return;}const total=cart.reduce((s,p)=>s+Number(p.price)*(p.quantity||1),0);$("#checkout-summary").innerHTML=`<span>${cart.reduce((s,p)=>s+(p.quantity||1),0)} ${safe(tr("products"))}</span><b>${money(total)}</b>`;openCart(false);showModal("checkout-modal");});
   $("#checkout-form").addEventListener("submit",checkoutSubmit);
   $("#modal-backdrop").addEventListener("click",e=>{if(e.target.id==="modal-backdrop")closeModal();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();openCart(false);}});
