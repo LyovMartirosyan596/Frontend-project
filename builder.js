@@ -169,7 +169,7 @@
         <div class="advisor-dashboard">
           <div class="advisor-controls">
             <div class="advisor-step"><span class="step-kicker">01</span><div><b>${tr("adv_game")}</b><small>${ui("chooseGame")}</small></div></div>
-            <div class="game-grid">${GAMES.map(g => `<button class="game-card${g.id === adv.game ? " selected" : ""}" type="button" data-game-choice="${g.id}"><span class="game-cover"><img src="${safe(g.image || g.cover || `images/games/${g.id}.jpg`)}" alt="" loading="lazy" onerror="imgFail(this)"><strong>${safe(g.name.slice(0, 2).toUpperCase())}</strong></span><span>${safe(g.name)}</span></button>`).join("")}</div>
+            <div class="game-grid">${GAMES.map(g => `<button class="game-card${g.id === adv.game ? " selected" : ""}" type="button" data-game-choice="${g.id}"><span class="game-cover"><img src="${safe(g.image || g.cover || `images/games/${g.id}.svg`)}" alt="" loading="lazy" onerror="imgFail(this)"><strong>${safe(g.name.slice(0, 2).toUpperCase())}</strong></span><span>${safe(g.name)}</span></button>`).join("")}</div>
             <div class="advisor-step"><span class="step-kicker">02</span><div><b>${tr("adv_res")}</b><small>${ui("visualTarget")}</small></div></div>
             <div class="choice-grid resolution-grid">${[["1080","1080p","Full HD"],["1440","1440p","QHD"],["2160","4K","Ultra HD"]].map(([value,title,sub]) => `<button class="choice-card${adv.res === value ? " selected" : ""}" type="button" data-res-choice="${value}"><strong>${title}</strong><span>${sub}</span></button>`).join("")}</div>
             <div class="advisor-step"><span class="step-kicker">03</span><div><b>${tr("adv_fps")}</b><small>${ui("smoothness")}</small></div></div>
