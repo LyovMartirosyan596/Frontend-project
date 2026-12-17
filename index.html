@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Nexus Gaming — gaming համակարգիչներ և բարձրակարգ սարքավորումներ Հայաստանում։">
+  <meta name="theme-color" content="#0b0d11">
+  <meta property="og:type" content="website"><meta property="og:title" content="Nexus Gaming | Gaming Hardware Store"><meta property="og:description" content="Gaming computers, components and peripherals with a smart PC builder.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff294d'/%3E%3Crect x='20' y='20' width='24' height='24' rx='4' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
   <title>Nexus Gaming | Gaming Hardware Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css?navfix=20261216b">
+  <link rel="stylesheet" href="design.css?v=1">
 </head>
 <body>
   <header class="mt-header">
@@ -21,7 +25,7 @@
           <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
           <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
-        <a class="mt-phone" href="tel:+37400000000"><span>Զանգահարեք՝</span> +374 00 000000</a>
+        <a class="mt-phone" href="tel:+37400000000"><span data-i18n="call_us">Զանգահարեք՝</span> +374 00 000000</a>
       </div>
 
       <label class="mt-search">
@@ -62,7 +66,7 @@
           <h1>Խաղա՛ <span>առանց</span><br>սահմանների։</h1>
           <p>Հզոր համակարգիչներ և gaming սարքավորումներ՝ քո խաղային փորձը նոր մակարդակի հասցնելու համար։</p>
           <button class="primary-btn" id="shop-now">Դիտել կատալոգը <i class="fa-solid fa-arrow-right"></i></button>
-          <div class="hero-stats"><div><b>40+</b><small>Ապրանք</small></div><div><b>100%</b><small>Gaming ոճ</small></div><div><b>24/7</b><small>Օնլայն կատալոգ</small></div></div>
+          <div class="hero-stats"><div><b>40+</b><small data-i18n="stat_products">Ապրանք</small></div><div><b>100%</b><small>Gaming ոճ</small></div><div><b>24/7</b><small data-i18n="stat_catalog">Օնլայն կատալոգ</small></div></div>
         </div>
         <div class="hero-visual">
           <div class="glow"></div>
@@ -92,20 +96,20 @@
       </section>
 
       <section class="benefits">
-        <div><i class="fa-solid fa-truck-fast"></i><span><b>Արագ առաքում</b><small>Հայաստանի ամբողջ տարածքում</small></span></div>
-        <div><i class="fa-solid fa-shield-halved"></i><span><b>Որակ և վստահություն</b><small>Ընտրված սարքավորումներ</small></span></div>
-        <div><i class="fa-solid fa-headset"></i><span><b>Խորհրդատվություն</b><small>Օգնություն ճիշտ ընտրության հարցում</small></span></div>
+        <div><i class="fa-solid fa-truck-fast"></i><span><b data-i18n="ben_ship_t">Արագ առաքում</b><small data-i18n="ben_ship_d">Հայաստանի ամբողջ տարածքում</small></span></div>
+        <div><i class="fa-solid fa-shield-halved"></i><span><b data-i18n="ben_quality_t">Որակ և վստահություն</b><small data-i18n="ben_quality_d">Ընտրված սարքավորումներ</small></span></div>
+        <div><i class="fa-solid fa-headset"></i><span><b data-i18n="ben_help_t">Խորհրդատվություն</b><small data-i18n="ben_help_d">Օգնություն ճիշտ ընտրության հարցում</small></span></div>
       </section>
 
       <section class="catalog-section" id="catalog">
-        <div class="section-heading"><div><div class="eyebrow">FIND YOUR GEAR</div><h2>Մեր <span class="accent">կատալոգը</span></h2><p>Ընտրիր քո հաջորդ upgrade-ը։</p></div><div class="catalog-count"><b id="result-count">40</b> ապրանք</div></div>
+        <div class="section-heading"><div><div class="eyebrow">FIND YOUR GEAR</div><h2>Մեր <span class="accent">կատալոգը</span></h2><p>Ընտրիր քո հաջորդ upgrade-ը։</p></div><div class="catalog-count"><b id="result-count">40</b> <span data-i18n="products">ապրանք</span></div></div>
         <div class="catalog-tools">
           <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="search-input" type="search" placeholder="Փնտրել ապրանք..." aria-label="Փնտրել ապրանք"></label>
           <select id="category-filter" aria-label="Կատեգորիա"><option value="all">Բոլոր կատեգորիաները</option></select>
           <select id="sort-filter" aria-label="Դասավորել"><option value="featured">Առաջարկվող</option><option value="low">Գին՝ ցածրից բարձր</option><option value="high">Գին՝ բարձրից ցածր</option><option value="name">Անուն՝ Ա-Ֆ</option></select>
         </div>
         <div id="product-grid" class="product-grid" aria-live="polite"></div>
-        <div id="empty-state" class="empty-state hidden"><i class="fa-solid fa-box-open"></i><h3>Ապրանք չի գտնվել</h3><p>Փորձիր փոխել որոնման բառը կամ կատեգորիան։</p></div>
+        <div id="empty-state" class="empty-state hidden"><i class="fa-solid fa-box-open"></i><h3 data-i18n="no_products">Ապրանք չի գտնվել</h3><p data-i18n="no_products_text">Փորձիր փոխել որոնման բառը կամ կատեգորիան։</p></div>
       </section>
     </section>
 
@@ -117,12 +121,12 @@
 
     <section id="contact-view" class="view">
       <div class="page-heading"><div class="eyebrow">WE'RE HERE TO HELP</div><h1>Կապ <span class="accent">մեզ հետ</span></h1><p>Հարցե՞ր ունես ապրանքի կամ պատվերի վերաբերյալ։</p></div>
-      <div class="contact-grid"><div class="contact-card"><i class="fa-solid fa-location-dot"></i><h3>Առաքում</h3><p>Երևան և Հայաստանի մարզեր</p></div><div class="contact-card"><i class="fa-solid fa-envelope"></i><h3>Էլ․ փոստ</h3><p>Ավելացրու քո խանութի էլ․ փոստը այստեղ</p></div><div class="contact-card"><i class="fa-solid fa-phone"></i><h3>Հեռախոս</h3><p>Ավելացրու քո խանութի հեռախոսահամարը այստեղ</p></div></div>
+      <div class="contact-grid"><div class="contact-card"><i class="fa-solid fa-location-dot"></i><h3 data-i18n="con_ship_t">Առաքում</h3><p data-i18n="con_ship_d">Երևան և Հայաստանի մարզեր</p></div><div class="contact-card"><i class="fa-solid fa-envelope"></i><h3 data-i18n="con_mail_t">Էլ․ փոստ</h3><p data-i18n="con_mail_d">Ավելացրու քո խանութի էլ․ փոստը այստեղ</p></div><div class="contact-card"><i class="fa-solid fa-phone"></i><h3 data-i18n="con_phone_t">Հեռախոս</h3><p data-i18n="con_phone_d">Ավելացրու քո խանութի հեռախոսահամարը այստեղ</p></div></div>
       <p class="notice">Կոնտակտային տվյալները դեռ ցուցադրական են․ հրապարակելուց առաջ փոխարինիր դրանք քո իրական տվյալներով։</p>
     </section>
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-microchip"></i></span><span>NEXUS<span class="accent">GAMING</span></span></a><p>© <span id="year"></span> Nexus Gaming. Բոլոր իրավունքները պաշտպանված են։</p><span class="footer-tag">BUILT FOR GAMERS <i class="fa-solid fa-gamepad"></i></span></footer>
+  <footer><a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-microchip"></i></span><span>NEXUS<span class="accent">GAMING</span></span></a><p>© <span id="year"></span> Nexus Gaming. <span data-i18n="footer">Բոլոր իրավունքները պաշտպանված են։</span></p><span class="footer-tag">BUILT FOR GAMERS <i class="fa-solid fa-gamepad"></i></span></footer>
 
   <div class="scrim" id="scrim"></div>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Զամբյուղ">
@@ -169,6 +173,6 @@
     <section class="modal hidden" id="success-modal"><button class="modal-close" data-close-modal aria-label="Փակել"><i class="fa-solid fa-xmark"></i></button><div class="success-icon"><i class="fa-solid fa-check"></i></div><h2>Պատվերը <span class="accent">ստեղծվեց</span></h2><p id="success-message">Ցուցադրական պատվերը պահպանվեց այս սարքում։</p><button class="primary-btn full" data-close-modal>Շարունակել գնումները</button></section>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="product.js?images=20261216"></script><script src="specs.js"></script><script src="compability.js"></script><script src="lang.js"></script><script src="app.js?images=20261216"></script><script src="builder.js"></script>
+  <script src="product.js?images=20261216"></script><script src="specs.js"></script><script src="compability.js"></script><script src="lang.js"></script><script src="app.js?images=20261216"></script><script src="builder.js"></script><script src="effects.js"></script>
 </body>
 </html>
