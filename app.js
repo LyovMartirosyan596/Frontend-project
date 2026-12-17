@@ -35,6 +35,13 @@
       const next = IMAGE_EXTS.find(ext => !tried.includes(ext));
       if (next) { img.dataset.tried = tried.join(","); img.src = `${match[1]}.${next}`; return; }
     }
+    // Game covers: try a real .jpg/.png/.webp first, then the illustrated .svg.
+    const game = (img.getAttribute("src") || "").match(/^(images\/games\/[^/.]+)\.(jpe?g|png|webp)$/i);
+    if (game) {
+      const tried = (img.dataset.tried || "").split(",").filter(Boolean); tried.push(game[2].toLowerCase());
+      const next = ["jpg", "png", "webp", "jpeg"].find(ext => !tried.includes(ext));
+      img.dataset.tried = tried.join(","); img.src = next ? `${game[1]}.${next}` : `${game[1]}.svg`; return;
+    }
     // Next try the category's illustrated default, then the generic placeholder.
     const dir = (img.getAttribute("src") || "").match(/^images\/products\/([^/]+)\//);
     if (dir && !img.dataset.catDefault) { img.dataset.catDefault = "1"; img.src = `images/products/${dir[1]}/default.svg`; return; }
