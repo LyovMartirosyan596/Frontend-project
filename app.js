@@ -10,7 +10,11 @@
   const imageFor = (product, index = 0) => {
     const sources = Array.isArray(product?.images) && product.images.length ? product.images : [product?.image];
     const source = sources[index] || sources[0];
-    if (!source) return FALLBACK_IMAGE;
+    if (!source) {
+      // No image set: use the convention images/products/<category folder>/<product id>.jpg
+      const dir = IMAGE_CATEGORY_DIR[product?.category];
+      return dir && product?.id != null ? `images/products/${dir}/${product.id}.jpg` : FALLBACK_IMAGE;
+    }
     if (/^(https?:|data:|blob:)/i.test(String(source))) return String(source);
     const clean = String(source).replace(/^\.\//, "");
     if (clean.startsWith("images/products/") || clean.startsWith("images/placeholders/") || clean.startsWith("images/banners/") || clean.startsWith("images/games/")) return clean;
@@ -21,7 +25,19 @@
     const sources = Array.isArray(product?.images) && product.images.length ? product.images : [product?.image];
     return sources.filter(Boolean).map((_, index) => imageFor(product, index));
   };
+  // If a local product photo fails to load, try the other common extensions before the placeholder.
+  const IMAGE_EXTS = ["jpg", "png", "webp", "jpeg"];
   window.imgFail = (img) => {
+    const match = (img.getAttribute("src") || "").match(/^(images\/products\/.+)\.(jpe?g|png|webp)$/i);
+    if (match) {
+      const tried = (img.dataset.tried || "").split(",").filter(Boolean);
+      tried.push(match[2].toLowerCase());
+      const next = IMAGE_EXTS.find(ext => !tried.includes(ext));
+      if (next) { img.dataset.tried = tried.join(","); img.src = `${match[1]}.${next}`; return; }
+    }
+    // Next try the category's illustrated default, then the generic placeholder.
+    const dir = (img.getAttribute("src") || "").match(/^images\/products\/([^/]+)\//);
+    if (dir && !img.dataset.catDefault) { img.dataset.catDefault = "1"; img.src = `images/products/${dir[1]}/default.svg`; return; }
     img.onerror = null; if (img.id === "hero-img") img.classList.add("is-fallback"); img.src = FALLBACK_IMAGE;
   };
   const categoryNames = {PC:"Gaming PC",CPU:"CPU",GPU:"GPU",RAM:"RAM",SSD:"SSD",MB:"Motherboard",MONITOR:"Monitor",KEYBOARD:"Keyboard",MOUSE:"Mouse",HEADSET:"Headset",MIC:"Microphone",COOLER:"Cooling",PSU:"Power Supply",CASE:"Case",CHAIR:"Gaming Chair",STREAMING:"Streaming"};
@@ -246,7 +262,7 @@
     const remove=e.target.closest("[data-remove]");if(remove)removeFromCart(remove.dataset.remove);
     const edit=e.target.closest("[data-edit]");if(edit)editProduct(edit.dataset.edit);
     const del=e.target.closest("[data-delete]");if(del)deleteProduct(del.dataset.delete);
-    const gallery=e.target.closest("[data-gallery-image]");if(gallery){const image=gallery.closest(".product-image")?.querySelector("img");if(image){image.onerror=()=>imgFail(image);image.src=gallery.dataset.galleryImage;}}
+    const gallery=e.target.closest("[data-gallery-image]");if(gallery){const image=gallery.closest(".product-image")?.querySelector("img");if(image){delete image.dataset.tried;delete image.dataset.catDefault;image.onerror=()=>imgFail(image);image.src=gallery.dataset.galleryImage;}}
     if(e.target.closest("[data-close-modal]"))closeModal();
   });
   document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{if(btn===componentsNav)return;const group=btn.dataset.group||"";const hash=btn.dataset.view==="builder"?"#builder":btn.dataset.view==="contact"?"#contact":group==="PC"?"#computers":group.startsWith("CPU")?"#components":group.startsWith("MONITOR")?"#peripherals":"#home";location.hash=hash;}));
