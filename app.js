@@ -26,7 +26,7 @@
     return sources.filter(Boolean).map((_, index) => imageFor(product, index));
   };
   // If a local product photo fails to load, try the other common extensions before the placeholder.
-  const IMAGE_EXTS = ["jpg", "png", "webp", "jpeg"];
+  const IMAGE_EXTS = ["jpg", "png", "webp", "jpeg", "svg"];
   window.imgFail = (img) => {
     const match = (img.getAttribute("src") || "").match(/^(images\/products\/.+)\.(jpe?g|png|webp)$/i);
     if (match) {
