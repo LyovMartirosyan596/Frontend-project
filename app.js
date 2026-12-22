@@ -26,7 +26,7 @@
     return sources.filter(Boolean).map((_, index) => imageFor(product, index));
   };
   // If a local product photo fails to load, try the other common extensions before the placeholder.
-  const IMAGE_EXTS = ["jpg", "png", "webp", "jpeg"];
+  const IMAGE_EXTS = ["jpg", "png", "webp", "jpeg", "svg"];
   window.imgFail = (img) => {
     const match = (img.getAttribute("src") || "").match(/^(images\/products\/.+)\.(jpe?g|png|webp)$/i);
     if (match) {
@@ -34,6 +34,13 @@
       tried.push(match[2].toLowerCase());
       const next = IMAGE_EXTS.find(ext => !tried.includes(ext));
       if (next) { img.dataset.tried = tried.join(","); img.src = `${match[1]}.${next}`; return; }
+    }
+    // Game covers: try a real .jpg/.png/.webp first, then the illustrated .svg.
+    const game = (img.getAttribute("src") || "").match(/^(images\/games\/[^/.]+)\.(jpe?g|png|webp)$/i);
+    if (game) {
+      const tried = (img.dataset.tried || "").split(",").filter(Boolean); tried.push(game[2].toLowerCase());
+      const next = ["jpg", "png", "webp", "jpeg"].find(ext => !tried.includes(ext));
+      img.dataset.tried = tried.join(","); img.src = next ? `${game[1]}.${next}` : `${game[1]}.svg`; return;
     }
     // Next try the category's illustrated default, then the generic placeholder.
     const dir = (img.getAttribute("src") || "").match(/^images\/products\/([^/]+)\//);
