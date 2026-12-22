@@ -169,14 +169,6 @@ window.initialProducts = [
     "description": "Ժամանակակից համակարգչի պատյան։"
   },
   {
-    "id": 22,
-    "name": "LG UltraGear 27″ 144Hz",
-    "category": "MONITOR",
-    "price": 140000,
-    "image": "images/products/peripherals/lg-ultragear-27-144hz.jpg",
-    "description": "144Hz մոնիտոր՝ հարթ խաղային պատկերով։"
-  },
-  {
     "id": 23,
     "name": "ASUS TUF Gaming 32″ 4K",
     "category": "MONITOR",
