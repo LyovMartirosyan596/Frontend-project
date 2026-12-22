@@ -81,13 +81,15 @@
   const PRODUCTS_VERSION = String(window.productsVersion || 1);
   const savedProducts = normalizeProducts(readJSON("nexus_custom_products", null));
   const storedProductsVersion = localStorage.getItem("nexus_products_version");
-  let products = savedProducts.length ? migrateCachedProducts(savedProducts, initialProducts) : initialProducts;
+  const REMOVED_PRODUCT_IDS = [22]; // deleted from the catalog; also purge from browsers' saved copy
+  let products = (savedProducts.length ? migrateCachedProducts(savedProducts, initialProducts) : initialProducts).filter(product => !REMOVED_PRODUCT_IDS.includes(Number(product.id)));
   let cart = normalizeCart(readJSON("nexus_cart", []));
   cart = cart.map(item => {
     const source = initialProducts.find(product => Number(product.id) === Number(item.id));
     return source && isMojibake(item.name) ? { ...item, name: source.name, description: source.description } : item;
   });
   let toastTimer;
+  cart = cart.filter(item => !REMOVED_PRODUCT_IDS.includes(Number(item.id)));
   const saveProducts = () => { localStorage.setItem("nexus_custom_products", JSON.stringify(products)); localStorage.setItem("nexus_products_version", PRODUCTS_VERSION); };
   const saveCart = () => localStorage.setItem("nexus_cart", JSON.stringify(cart));
   if (storedProductsVersion !== PRODUCTS_VERSION || savedProducts.length) saveProducts();
