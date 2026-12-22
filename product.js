@@ -1,4 +1,4 @@
-window.productsVersion = 4;
+window.productsVersion = 5;
 window.initialProducts = [
   {
     "id": 1,
